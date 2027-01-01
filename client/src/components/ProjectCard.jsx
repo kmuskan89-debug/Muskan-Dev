@@ -5,14 +5,38 @@ import { FiExternalLink, FiGithub, FiStar, FiClock } from "react-icons/fi";
 
 export default function ProjectCard({ project, index, total }) {
   const imageRef = useRef(null);
+  const descRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
   const [isMobile, setIsMobile] = useState(false);
+  const [isDescExpanded, setIsDescExpanded] = useState(false);
+  const [isDescClamped, setIsDescClamped] = useState(false);
+  const [showAllTags, setShowAllTags] = useState(false);
   const imageUrl = project.imageUrl || project.image;
   const [imageError, setImageError] = useState(false);
+
+  const techStack = Array.isArray(project.techStack) ? project.techStack : [];
+  const MAX_VISIBLE_TAGS = 6;
+  const visibleTechStack = showAllTags
+    ? techStack
+    : techStack.slice(0, MAX_VISIBLE_TAGS);
+  const hiddenTagsCount = Math.max(0, techStack.length - MAX_VISIBLE_TAGS);
 
   useEffect(() => {
     setImageError(false);
   }, [imageUrl]);
+
+  // Measure whether the collapsed description overflows 4 lines
+  useEffect(() => {
+    if (isDescExpanded) return;
+    const measure = () => {
+      const el = descRef.current;
+      if (!el) return;
+      setIsDescClamped(el.scrollHeight > el.clientHeight + 2);
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [project.description, isDescExpanded]);
 
   // Mouse tilt on image
   const mouseX = useMotionValue(0);
@@ -182,7 +206,7 @@ export default function ProjectCard({ project, index, total }) {
 
             {/* Split Title */}
             <div>
-              <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold font-heading text-[#1A110A] tracking-tight">
+              <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold font-heading text-[#1A110A] tracking-tight leading-tight">
                 {mainTitle}
               </h3>
               {subTitle && (
@@ -192,14 +216,31 @@ export default function ProjectCard({ project, index, total }) {
               )}
             </div>
 
-            {/* Project Description */}
-            <p className="text-sm md:text-base text-[#6F6B60] leading-relaxed mt-1">
-              {project.description}
-            </p>
+            {/* Project Description (clamped to keep all cards uniform height) */}
+            <div className="mt-1">
+              <p
+                ref={descRef}
+                className={`text-sm md:text-base text-[#6F6B60] leading-relaxed ${
+                  isDescExpanded ? "" : "line-clamp-4"
+                }`}
+              >
+                {project.description}
+              </p>
+              {(isDescClamped || isDescExpanded) && (
+                <button
+                  type="button"
+                  onClick={() => setIsDescExpanded((prev) => !prev)}
+                  aria-expanded={isDescExpanded}
+                  className="mt-1.5 text-xs font-mono font-semibold text-[#F79F15] hover:text-[#1A110A] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#1A110A] focus-visible:outline-offset-2 rounded"
+                >
+                  {isDescExpanded ? "Show less" : "Read more"}
+                </button>
+              )}
+            </div>
 
-            {/* Tech Stack Tags */}
+            {/* Tech Stack Tags (capped at 6 by default to match original cards) */}
             <div className="flex flex-wrap gap-2 pt-2">
-              {(project.techStack || []).map((tech, i) => (
+              {visibleTechStack.map((tech, i) => (
                 <span
                   key={i}
                   className="text-xs font-mono px-3 py-1 rounded-lg bg-[#F8F5EE] border border-[#9F9B90]/30 text-[#1A110A] transition-colors hover:border-[#F79F15]"
@@ -207,6 +248,16 @@ export default function ProjectCard({ project, index, total }) {
                   {tech}
                 </span>
               ))}
+              {hiddenTagsCount > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setShowAllTags((prev) => !prev)}
+                  aria-expanded={showAllTags}
+                  className="text-xs font-mono font-semibold px-3 py-1 rounded-lg bg-[#FFFFFF] border border-[#1A110A]/20 text-[#1A110A] hover:border-[#F79F15] hover:text-[#F79F15] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#1A110A] focus-visible:outline-offset-2"
+                >
+                  {showAllTags ? "Show less" : `+${hiddenTagsCount}`}
+                </button>
+              )}
             </div>
           </div>
 
