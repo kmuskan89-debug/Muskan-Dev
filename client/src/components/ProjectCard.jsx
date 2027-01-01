@@ -152,7 +152,7 @@ export default function ProjectCard({ project, index, total }) {
           {/* Corner Project Index Tag */}
           <div className="absolute top-3 left-3 z-10">
             <span className="text-xs font-mono font-semibold px-2.5 py-1 rounded-lg bg-[#FFFFFF]/90 backdrop-blur-md border border-[#9F9B90]/30 text-[#1A110A]">
-              0{index + 1}
+              {String(index + 1).padStart(2, "0")}
             </span>
           </div>
         </div>
@@ -161,8 +161,17 @@ export default function ProjectCard({ project, index, total }) {
         <div className="lg:col-span-5 flex flex-col gap-5 justify-between">
           <div className="flex flex-col gap-3">
             
-            {/* Header: Featured Badge & Subtitle */}
+            {/* Header: Category Pill & Featured Badge */}
             <div className="flex flex-wrap items-center gap-2.5">
+              <span
+                className={`inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold px-3 py-0.5 rounded-full border shadow-sm ${
+                  project.category === "AI/ML"
+                    ? "bg-[#F79F15] border-[#1A110A]/20 text-[#1A110A]"
+                    : "bg-[#F8F5EE] border-[#9F9B90]/40 text-[#1A110A]"
+                }`}
+              >
+                {project.category === "AI/ML" ? "AI/ML" : "Web & Software"}
+              </span>
               {isFeatured && (
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold px-3 py-0.5 rounded-full bg-[#F8F5EE] border border-[#F79F15]/40 text-[#1A110A] shadow-sm">
                   <FiStar className="text-xs text-[#F79F15]" />
