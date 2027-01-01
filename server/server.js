@@ -15,6 +15,7 @@ const authRoutes = require("./routes/authRoutes");
 const projectRoutes = require("./routes/projectRoutes");
 const messageRoutes = require("./routes/messageRoutes");
 const guestbookRoutes = require("./routes/guestbookRoutes");
+const uploadRoutes = require("./routes/uploadRoutes");
 
 // Fail fast in production if required environment variables are missing
 if (process.env.NODE_ENV === "production") {
@@ -94,7 +95,8 @@ const corsOptions = {
 
 app.use(cors(corsOptions));
 
-// Body Parsing
+// Body Parsing (larger JSON limit scoped strictly to image uploads)
+app.use("/api/uploads", express.json({ limit: "4mb" }));
 app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: true, limit: "1mb" }));
 
@@ -114,6 +116,7 @@ app.use("/api", generalLimiter);
 // API Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/projects", projectRoutes);
+app.use("/api/uploads", uploadRoutes);
 app.use("/api/guestbook", guestbookRoutes);
 app.use("/api", messageRoutes); // Mounts /api/contact and /api/messages
 
