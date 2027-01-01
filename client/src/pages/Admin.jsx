@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { Helmet } from "react-helmet-async";
 import { api } from "../lib/api";
 import {
@@ -19,6 +19,7 @@ import {
   FiArrowDown,
   FiX,
   FiImage,
+  FiUploadCloud,
 } from "react-icons/fi";
 
 export default function Admin() {
@@ -748,6 +749,10 @@ function ProjectsTab() {
 
   const [tagInput, setTagInput] = useState("");
   const [previewError, setPreviewError] = useState(false);
+  const [uploadingImage, setUploadingImage] = useState(false);
+  const [uploadError, setUploadError] = useState("");
+  const [isDragOver, setIsDragOver] = useState(false);
+  const fileInputRef = useRef(null);
 
   const showToast = (message, type = "success") => {
     setToast({ message, type });
@@ -777,6 +782,7 @@ function ProjectsTab() {
       order: Number(proj.order) || 1,
     });
     setPreviewError(false);
+    setUploadError("");
   };
 
   const fetchProjects = useCallback(async () => {
@@ -824,6 +830,107 @@ function ProjectsTab() {
     });
     setTagInput("");
     setPreviewError(false);
+    setUploadError("");
+  };
+
+  const readFileAsDataUrl = (file) =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result || ""));
+      reader.onerror = () => reject(new Error("Could not read selected file."));
+      reader.readAsDataURL(file);
+    });
+
+  const prepareImageDataUrl = async (file) => {
+    const allowed = ["image/png", "image/jpeg", "image/webp", "image/gif"];
+    if (!allowed.includes(file.type)) {
+      throw new Error("Please select a PNG, JPEG, WebP, or GIF image.");
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      throw new Error("File is too large. Maximum input size is 10 MB.");
+    }
+
+    // Keep GIFs untouched to preserve animation; also skip re-encoding small files
+    if (file.type === "image/gif" || file.size <= 1.2 * 1024 * 1024) {
+      const dataUrl = await readFileAsDataUrl(file);
+      if (file.size > 2 * 1024 * 1024) {
+        throw new Error("GIF must be under 2 MB.");
+      }
+      return dataUrl;
+    }
+
+    // Resize & compress large PNG/JPEG/WebP images so they fit cleanly under 2 MB
+    const originalUrl = await readFileAsDataUrl(file);
+    const img = await new Promise((resolve, reject) => {
+      const el = new Image();
+      el.onload = () => resolve(el);
+      el.onerror = () => reject(new Error("Could not decode image file."));
+      el.src = originalUrl;
+    });
+
+    const maxWidth = 1600;
+    const scale = img.naturalWidth > maxWidth ? maxWidth / img.naturalWidth : 1;
+    const targetW = Math.max(1, Math.round(img.naturalWidth * scale));
+    const targetH = Math.max(1, Math.round(img.naturalHeight * scale));
+
+    const canvas = document.createElement("canvas");
+    canvas.width = targetW;
+    canvas.height = targetH;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(img, 0, 0, targetW, targetH);
+
+    let compressed = canvas.toDataURL("image/webp", 0.85);
+    if (!compressed.startsWith("data:image/webp")) {
+      compressed = canvas.toDataURL("image/jpeg", 0.85);
+    }
+
+    const approxBytes = Math.ceil((compressed.length - compressed.indexOf(",") - 1) * 0.75);
+    if (approxBytes > 2 * 1024 * 1024) {
+      compressed = canvas.toDataURL("image/jpeg", 0.75);
+    }
+
+    const finalBytes = Math.ceil((compressed.length - compressed.indexOf(",") - 1) * 0.75);
+    if (finalBytes > 2 * 1024 * 1024) {
+      throw new Error("Image is still over 2 MB after compression. Try a smaller image.");
+    }
+
+    return compressed;
+  };
+
+  const handleImageUpload = async (file) => {
+    if (!file || uploadingImage) return;
+    setUploadError("");
+    setUploadingImage(true);
+
+    try {
+      const dataUrl = await prepareImageDataUrl(file);
+      const res = await api.post(
+        "/uploads",
+        { dataUrl, originalName: file.name },
+        { timeout: 25000 }
+      );
+
+      const uploadedUrl = res.data?.data?.url;
+      if (!uploadedUrl) {
+        throw new Error("Server did not return an uploaded image URL.");
+      }
+
+      setFormData((prev) => ({ ...prev, imageUrl: uploadedUrl }));
+      setPreviewError(false);
+      showToast("Cover image uploaded!");
+    } catch (err) {
+      const msg =
+        err.response?.data?.message ||
+        err.message ||
+        "Failed to upload cover image.";
+      setUploadError(msg);
+      showToast(msg, "error");
+    } finally {
+      setUploadingImage(false);
+      if (fileInputRef.current) {
+        fileInputRef.current.value = "";
+      }
+    }
   };
 
   const handleAddTag = (e) => {
@@ -1269,11 +1376,85 @@ function ProjectsTab() {
                 </div>
               </div>
 
-              {/* Cover Image URL with Live Thumbnail Preview */}
-              <div className="flex flex-col gap-2">
+              {/* Cover Image Upload & URL with Live Thumbnail Preview */}
+              <div className="flex flex-col gap-2.5">
                 <label className="text-xs font-mono text-[#6F6B60] uppercase">
-                  Cover Image URL or Path
+                  Cover Image (Upload or URL / Path)
                 </label>
+
+                {/* Upload Dropzone */}
+                <div
+                  onDragOver={(e) => {
+                    e.preventDefault();
+                    setIsDragOver(true);
+                  }}
+                  onDragLeave={() => setIsDragOver(false)}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    setIsDragOver(false);
+                    const file = e.dataTransfer.files?.[0];
+                    if (file) handleImageUpload(file);
+                  }}
+                  className={`rounded-xl border-2 border-dashed p-4 transition-all flex flex-col sm:flex-row items-center justify-between gap-3 ${
+                    isDragOver
+                      ? "border-[#F79F15] bg-[#F79F15]/10"
+                      : "border-[#9F9B90]/40 bg-[#F8F5EE]"
+                  }`}
+                >
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp,image/gif"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (file) handleImageUpload(file);
+                    }}
+                    className="hidden"
+                  />
+
+                  <div className="flex items-center gap-3 text-center sm:text-left">
+                    <div className="w-10 h-10 rounded-xl bg-[#FFFFFF] border border-[#9F9B90]/30 text-[#F79F15] flex items-center justify-center shrink-0">
+                      <FiUploadCloud className="text-lg" />
+                    </div>
+                    <div className="flex flex-col">
+                      <span className="text-xs sm:text-sm font-semibold text-[#1A110A]">
+                        {uploadingImage
+                          ? "Uploading cover image..."
+                          : "Drop an image here or browse"}
+                      </span>
+                      <span className="text-[11px] font-mono text-[#6F6B60]">
+                        PNG, JPEG, WebP, GIF · Saved to MongoDB (large files auto-compressed)
+                      </span>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    disabled={uploadingImage}
+                    onClick={() => fileInputRef.current?.click()}
+                    className="px-4 py-2.5 min-h-[44px] rounded-xl font-mono text-xs font-semibold bg-[#1A110A] text-[#F5F3E7] hover:bg-[#F79F15] hover:text-[#1A110A] disabled:opacity-60 transition-all cursor-pointer shrink-0 flex items-center gap-2"
+                  >
+                    {uploadingImage ? (
+                      <>
+                        <div className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin" />
+                        <span>Uploading...</span>
+                      </>
+                    ) : (
+                      <>
+                        <FiUploadCloud className="text-sm" />
+                        <span>Upload Image</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                {uploadError && (
+                  <p className="text-xs font-mono text-red-600 flex items-center gap-1.5">
+                    <FiAlertCircle className="shrink-0" />
+                    <span>{uploadError}</span>
+                  </p>
+                )}
+
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
                   <input
                     type="text"
@@ -1281,20 +1462,36 @@ function ProjectsTab() {
                     onChange={(e) => {
                       setFormData({ ...formData, imageUrl: e.target.value });
                       setPreviewError(false);
+                      setUploadError("");
                     }}
                     placeholder="/projects/devspace-placeholder.png or https://..."
                     className="flex-1 w-full px-4 py-2.5 rounded-xl bg-[#F8F5EE] border border-[#9F9B90]/30 focus:border-[#F79F15] focus:ring-1 focus:ring-[#F79F15] text-[#1A110A] text-sm outline-none font-mono"
                   />
 
                   {/* Thumbnail Preview Card */}
-                  <div className="w-28 h-16 rounded-xl overflow-hidden border border-[#9F9B90]/30 bg-[#F8F5EE] shrink-0 flex items-center justify-center relative">
+                  <div className="w-28 h-16 rounded-xl overflow-hidden border border-[#9F9B90]/30 bg-[#F8F5EE] shrink-0 flex items-center justify-center relative group">
                     {formData.imageUrl && !previewError ? (
-                      <img
-                        src={formData.imageUrl}
-                        alt="Preview"
-                        onError={() => setPreviewError(true)}
-                        className="w-full h-full object-cover object-center"
-                      />
+                      <>
+                        <img
+                          src={formData.imageUrl}
+                          alt="Preview"
+                          onError={() => setPreviewError(true)}
+                          className="w-full h-full object-cover object-center"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setFormData({ ...formData, imageUrl: "" });
+                            setPreviewError(false);
+                            setUploadError("");
+                          }}
+                          title="Clear cover image"
+                          aria-label="Clear cover image"
+                          className="absolute top-1 right-1 w-5 h-5 rounded-full bg-[#1A110A]/85 text-[#F5F3E7] hover:bg-[#F79F15] hover:text-[#1A110A] flex items-center justify-center opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity cursor-pointer"
+                        >
+                          <FiX className="text-xs" />
+                        </button>
+                      </>
                     ) : (
                       <div className="flex flex-col items-center justify-center text-[#6F6B60] text-[10px] font-mono gap-1">
                         <FiImage className="text-sm" />
@@ -1419,7 +1616,7 @@ function ProjectsTab() {
 
                 <button
                   type="submit"
-                  disabled={saving}
+                  disabled={saving || uploadingImage}
                   className="px-6 py-3 rounded-xl font-mono text-sm font-semibold text-[#1A110A] bg-[#F79F15] hover:brightness-110 active:scale-[0.99] transition-all disabled:opacity-60 flex items-center gap-2 cursor-pointer shadow-lg shadow-sm"
                 >
                   {saving ? (

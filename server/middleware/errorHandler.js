@@ -1,8 +1,13 @@
 const errorHandler = (err, req, res, next) => {
   console.error("Server Error:", err);
 
-  let statusCode = res.statusCode === 200 ? 500 : res.statusCode;
+  let statusCode = err.status || err.statusCode || (res.statusCode === 200 ? 500 : res.statusCode);
   let message = err.message || "Internal Server Error";
+
+  if (err.type === "entity.too.large") {
+    statusCode = 413;
+    message = "Uploaded payload is too large. Please use a smaller image (under 2 MB).";
+  }
 
   // Mongoose bad ObjectId (CastError)
   if (err.name === "CastError") {
