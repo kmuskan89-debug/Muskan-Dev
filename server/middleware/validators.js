@@ -120,6 +120,15 @@ const validateProject = [
     .trim()
     .notEmpty()
     .withMessage("Description is required"),
+  body("category")
+    .optional()
+    .trim()
+    .custom((value) => {
+      if (value === "" || value === "AI/ML" || value === "Web & Software") {
+        return true;
+      }
+      throw new Error('category must be "AI/ML" or "Web & Software"');
+    }),
   body("slug")
     .optional()
     .trim()
@@ -165,6 +174,15 @@ const validateProjectUpdate = [
     .trim()
     .notEmpty()
     .withMessage("Description cannot be empty"),
+  body("category")
+    .optional()
+    .trim()
+    .custom((value) => {
+      if (value === "" || value === "AI/ML" || value === "Web & Software") {
+        return true;
+      }
+      throw new Error('category must be "AI/ML" or "Web & Software"');
+    }),
   body("slug")
     .optional()
     .trim()

@@ -1,13 +1,14 @@
 export const personalInfo = {
   name: "Muskan Kumari",
+  headline: "Aspiring AI/ML Engineer | Python, Machine Learning, Deep Learning | MERN Background",
   location: "Banur, Punjab",
   email: "muskank14019@gmail.com",
   linkedin: "https://www.linkedin.com/in/muskan-kumari-4a7105327",
   github: "https://github.com/kmuskan89-debug",
   leetcode: "https://leetcode.com/u/k_muskan89/",
   resume: "/Muskan_Kumari_Resume.pdf",
-  objective: "MERN stack developer with hands-on project experience and strong DSA fundamentals, seeking an SDE role to contribute to scalable web applications.",
-  currentlyLearning: "AI / Machine Learning (alongside web development)"
+  objective: "I'm a MERN stack developer moving into AI/ML. I work with Python, machine learning and deep learning, and I'm currently exploring generative AI. My full-stack background helps me think beyond the model, towards building applications people can actually use. I'm looking for opportunities in AI/ML engineering.",
+  currentlyLearning: "Generative AI (basics)"
 };
 
 export const education = [
@@ -28,17 +29,38 @@ export const education = [
 ];
 
 export const skills = {
-  languages: ["JavaScript (ES6+)", "Java", "Python", "C"],
-  frontend: ["React.js", "HTML5", "CSS3", "Tailwind CSS"],
-  backend: ["Node.js", "Express.js", "REST APIs", "JWT Authentication"],
-  database: ["MongoDB", "Mongoose", "MySQL"],
-  tools: ["Git", "GitHub", "Postman", "VS Code", "Vercel", "MongoDB Atlas"],
-  coreCs: ["Data Structures & Algorithms", "OOPs"]
+  programming: ["Python", "JavaScript (ES6+)", "Java", "C"],
+  aiml: ["Machine Learning", "Deep Learning"],
+  generativeAi: ["Generative AI (basics)"],
+  web: [
+    "MongoDB",
+    "Express.js",
+    "React",
+    "Node.js",
+    "HTML5",
+    "CSS3",
+    "Tailwind CSS",
+    "REST APIs",
+    "JWT Authentication",
+    "Mongoose",
+    "MySQL"
+  ],
+  other: [
+    "Git",
+    "GitHub",
+    "Postman",
+    "VS Code",
+    "Vercel",
+    "MongoDB Atlas",
+    "Data Structures & Algorithms",
+    "OOPs"
+  ]
 };
 
 export const projects = [
   {
     title: "DevSpace - Collaborative Project Management Platform",
+    category: "Web & Software",
     description: "full-stack platform with workspaces, team collaboration, Kanban boards, task tracking, Scrum backlog, sprint management, and analytics with role-based access control.",
     stack: ["React", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "JWT"],
     image: "/projects/devspace-placeholder.png",
@@ -47,6 +69,7 @@ export const projects = [
   },
   {
     title: "UNIQUE eGYAN - Academic Resource Distribution Platform",
+    category: "Web & Software",
     description: "notes and PYQ discovery, syllabus browsing, PDF preview/download, secure student and admin auth, admin dashboard for content management and PDF uploads.",
     stack: ["React", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "Cloudinary", "JWT"],
     image: "/projects/unique-egyan-placeholder.webp",
@@ -55,6 +78,7 @@ export const projects = [
   },
   {
     title: "Home Service Booking System - System Design",
+    category: "Web & Software",
     description: "backend architecture for a service marketplace with UML class diagrams and C++ logic for bookings, provider scheduling and service management.",
     stack: ["C++", "UML", "OOP"],
     image: "/projects/chess-arena.png",

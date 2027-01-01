@@ -19,6 +19,12 @@ const projectSchema = new mongoose.Schema(
       required: [true, "Project description is required"],
       trim: true,
     },
+    category: {
+      type: String,
+      enum: ["AI/ML", "Web & Software"],
+      default: "Web & Software",
+      trim: true,
+    },
     techStack: {
       type: [String],
       default: [],

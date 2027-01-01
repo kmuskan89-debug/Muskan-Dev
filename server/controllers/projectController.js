@@ -51,6 +51,7 @@ const createProject = async (req, res, next) => {
     const {
       title,
       description,
+      category,
       techStack,
       imageUrl,
       liveUrl,
@@ -79,10 +80,16 @@ const createProject = async (req, res, next) => {
       cleanTechStack = cleanTechStack.slice(0, 12);
     }
 
+    const projectCategory =
+      typeof category === "string" && category.trim() !== ""
+        ? category.trim()
+        : "Web & Software";
+
     const project = await Project.create({
       title: title.trim(),
       slug: projectSlug,
       description: description.trim(),
+      category: projectCategory,
       techStack: cleanTechStack,
       imageUrl: (imageUrl || "").trim(),
       liveUrl: (liveUrl || "").trim(),
@@ -139,6 +146,7 @@ const updateProject = async (req, res, next) => {
     const {
       title,
       description,
+      category,
       techStack,
       imageUrl,
       liveUrl,
@@ -153,6 +161,12 @@ const updateProject = async (req, res, next) => {
       updateData.slug = slugify(title);
     }
     if (description !== undefined) updateData.description = description;
+    if (category !== undefined) {
+      updateData.category =
+        typeof category === "string" && category.trim() !== ""
+          ? category.trim()
+          : "Web & Software";
+    }
     if (techStack !== undefined) {
       updateData.techStack = Array.isArray(techStack)
         ? techStack

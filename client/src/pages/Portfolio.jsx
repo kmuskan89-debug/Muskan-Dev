@@ -131,23 +131,31 @@ export default function Portfolio() {
         </a>
 
         <Helmet>
-          <title>{personalInfo.name} | MERN Stack Developer</title>
+          <title>{personalInfo.name} | Aspiring AI/ML Engineer</title>
           <meta
             name="description"
-            content="MERN stack developer with hands-on project experience and strong DSA fundamentals, seeking an SDE role to build scalable web applications. Currently learning AI/ML."
+            content="Aspiring AI/ML Engineer working with Python, machine learning and deep learning, exploring generative AI (basics), with a MERN stack background."
           />
           <link rel="canonical" href={`${SITE_URL}/`} />
           <meta property="og:url" content={`${SITE_URL}/`} />
           <meta property="og:image" content={`${SITE_URL}/og.png`} />
           <meta
+            property="og:title"
+            content={`${personalInfo.name} | Aspiring AI/ML Engineer`}
+          />
+          <meta
             property="og:description"
-            content="MERN stack developer with hands-on project experience and strong DSA fundamentals, seeking an SDE role to build scalable web applications. Currently learning AI/ML."
+            content="Aspiring AI/ML Engineer working with Python, machine learning and deep learning, exploring generative AI (basics), with a MERN stack background."
           />
           <meta name="twitter:url" content={`${SITE_URL}/`} />
           <meta name="twitter:image" content={`${SITE_URL}/og.png`} />
           <meta
+            name="twitter:title"
+            content={`${personalInfo.name} | Aspiring AI/ML Engineer`}
+          />
+          <meta
             name="twitter:description"
-            content="MERN stack developer with hands-on project experience and strong DSA fundamentals, seeking an SDE role to build scalable web applications. Currently learning AI/ML."
+            content="Aspiring AI/ML Engineer working with Python, machine learning and deep learning, exploring generative AI (basics), with a MERN stack background."
           />
         </Helmet>
 
