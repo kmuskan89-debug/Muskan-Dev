@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useReducedMotion } from "framer-motion";
 
 export default function Typewriter({
-  words = ["MERN Stack Developer", "DSA Enthusiast", "AI/ML Learner"],
+  words = ["AI/ML Engineering", "Python & Deep Learning", "MERN Background"],
   typingSpeed = 90,
   deletingSpeed = 45,
   pauseDuration = 1800,

@@ -737,6 +737,7 @@ function ProjectsTab() {
     name: "",
     subtitle: "",
     description: "",
+    category: "Web & Software",
     techStack: [],
     imageUrl: "",
     liveUrl: "",
@@ -763,6 +764,7 @@ function ProjectsTab() {
       name,
       subtitle,
       description: proj.description || "",
+      category: proj.category === "AI/ML" ? "AI/ML" : "Web & Software",
       techStack: Array.isArray(proj.techStack)
         ? [...proj.techStack]
         : typeof proj.techStack === "string"
@@ -812,6 +814,7 @@ function ProjectsTab() {
       name: "",
       subtitle: "",
       description: "",
+      category: "Web & Software",
       techStack: [],
       imageUrl: "",
       liveUrl: "",
@@ -926,6 +929,7 @@ function ProjectsTab() {
     const payload = {
       title: combinedTitle,
       description: formData.description.trim(),
+      category: formData.category === "AI/ML" ? "AI/ML" : "Web & Software",
       techStack: formData.techStack,
       imageUrl: formData.imageUrl.trim(),
       liveUrl: formData.liveUrl.trim(),
@@ -1104,7 +1108,7 @@ function ProjectsTab() {
                           )}
                         </div>
                         <div className="text-[10px] font-mono text-[#6F6B60] truncate">
-                          Order: {p.order} · {p.slug}
+                          {p.category === "AI/ML" ? "AI/ML" : "Web & Software"} · Order: {p.order} · {p.slug}
                         </div>
                       </button>
 
@@ -1218,7 +1222,7 @@ function ProjectsTab() {
                   onChange={(e) =>
                     setFormData({ ...formData, description: e.target.value })
                   }
-                  placeholder="Comprehensive description of the full-stack architecture, key features, and problem solved..."
+                  placeholder="Comprehensive description of the architecture, key features, and problem solved..."
                   className="w-full px-4 py-2.5 rounded-xl bg-[#F8F5EE] border border-[#9F9B90]/30 focus:border-[#F79F15] focus:ring-1 focus:ring-[#F79F15] text-[#1A110A] text-sm outline-none font-body leading-relaxed"
                 />
               </div>
@@ -1334,8 +1338,27 @@ function ProjectsTab() {
                 </div>
               </div>
 
-              {/* Order & Featured Flag */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center pt-1">
+              {/* Category, Order & Featured Flag */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center pt-1">
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-mono text-[#6F6B60] uppercase">
+                    Category
+                  </label>
+                  <select
+                    value={formData.category}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        category: e.target.value,
+                      })
+                    }
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#F8F5EE] border border-[#9F9B90]/30 focus:border-[#F79F15] focus:ring-1 focus:ring-[#F79F15] text-[#1A110A] text-sm outline-none font-mono cursor-pointer"
+                  >
+                    <option value="AI/ML">AI/ML</option>
+                    <option value="Web & Software">Web & Software</option>
+                  </select>
+                </div>
+
                 <div className="flex flex-col gap-1.5">
                   <label className="text-xs font-mono text-[#6F6B60] uppercase">
                     Display Order

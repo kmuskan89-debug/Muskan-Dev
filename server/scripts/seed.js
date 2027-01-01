@@ -74,6 +74,7 @@ async function seed() {
         title: p.title,
         slug: projectSlug,
         description: p.description,
+        category: p.category || "Web & Software",
         techStack: p.stack || [],
         imageUrl: p.image || `/projects/${projectSlug}-placeholder.jpg`,
         liveUrl: p.liveUrl || "",

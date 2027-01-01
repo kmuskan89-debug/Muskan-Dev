@@ -50,7 +50,7 @@ export default function About() {
             custom={1}
             className="text-4xl sm:text-5xl md:text-6xl font-bold font-heading tracking-tight text-[#1A110A]"
           >
-            More than just a developer.
+            From full-stack web to AI/ML.
           </motion.h2>
         </div>
 
@@ -72,7 +72,7 @@ export default function About() {
           {/* Right Column: Bio, Learning Status & Quick Highlights */}
           <div className="lg:col-span-7 flex flex-col gap-6">
             
-            {/* Intro Paragraph 1 */}
+            {/* Intro Paragraph (Exact requested About copy) */}
             <motion.p
               variants={lineRevealVariants}
               initial="hidden"
@@ -84,7 +84,7 @@ export default function About() {
               {personalInfo.objective}
             </motion.p>
 
-            {/* Intro Paragraph 2 with Location */}
+            {/* Location Line */}
             <motion.p
               variants={lineRevealVariants}
               initial="hidden"
@@ -93,10 +93,10 @@ export default function About() {
               custom={3}
               className="text-sm md:text-base text-[#6F6B60] leading-relaxed"
             >
-              Based in <span className="text-[#1A110A] font-medium">{personalInfo.location}</span>, I combine disciplined problem-solving in Data Structures & Algorithms with practical full-stack engineering to architect responsive, resilient web platforms.
+              Based in <span className="text-[#1A110A] font-medium">{personalInfo.location}</span>.
             </motion.p>
 
-            {/* Highlighted Card: Currently Learning AI/ML with Animated Border */}
+            {/* Highlighted Card: Currently Exploring Generative AI (basics) */}
             <motion.div
               variants={lineRevealVariants}
               initial="hidden"
@@ -115,7 +115,7 @@ export default function About() {
                 <div className="flex flex-col gap-1">
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-mono font-semibold text-[#F79F15] uppercase tracking-wider">
-                      Active Exploration
+                      Currently Exploring
                     </span>
                     <span className="w-1.5 h-1.5 rounded-full bg-[#F79F15] animate-ping" />
                   </div>

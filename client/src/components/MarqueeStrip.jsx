@@ -13,34 +13,34 @@ import { FiCpu, FiCode, FiLayers, FiArrowDownRight } from "react-icons/fi";
  */
 const PILLARS = [
   {
-    id: "dsa",
+    id: "aiml",
     num: "01",
+    tag: "AI / ML FOCUS",
+    title: "Machine Learning & Deep Learning",
+    detail: "Working with Python, machine learning and deep learning, while exploring Generative AI (basics).",
+    icon: FiCpu,
+  },
+  {
+    id: "mern",
+    num: "02",
+    tag: "MERN BACKGROUND",
+    title: "Full-Stack Product Thinking",
+    detail: "MongoDB, Express.js, React and Node.js background to build applications people can actually use.",
+    icon: FiLayers,
+  },
+  {
+    id: "dsa",
+    num: "03",
     tag: "CORE FOUNDATIONS",
     title: "DSA & Problem Solving",
     detail: "100+ DSA problems on LeetCode with strong OOPs fundamentals.",
     icon: FiCode,
   },
-  {
-    id: "mern",
-    num: "02",
-    tag: "FULL-STACK CRAFT",
-    title: "MERN Stack Engineering",
-    detail: "End-to-end scalable web apps using React, Node.js, Express & MongoDB.",
-    icon: FiLayers,
-  },
-  {
-    id: "aiml",
-    num: "03",
-    tag: "ACTIVE EXPLORATION",
-    title: "AI & Machine Learning",
-    detail: "Currently learning AI / ML alongside modern full-stack web development.",
-    icon: FiCpu,
-  },
 ];
 
 export default function MarqueeStrip() {
   const containerRef = useRef(null);
-  const [activeId, setActiveId] = useState("mern");
+  const [activeId, setActiveId] = useState("aiml");
   const shouldReduceMotion = useReducedMotion();
   const lenis = useLenis();
 

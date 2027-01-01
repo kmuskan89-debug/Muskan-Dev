@@ -39,7 +39,7 @@ function checkWebGLSupport() {
   }
 }
 
-// Rotating circular sticker "SEEKING SDE ROLES - "
+// Rotating circular sticker "SEEKING AI/ML ROLES - "
 function CircularSticker({ shouldReduceMotion }) {
   return (
     <div className="relative w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center select-none shrink-0 text-[#1A110A]">
@@ -57,7 +57,7 @@ function CircularSticker({ shouldReduceMotion }) {
         />
         <text className="font-mono text-[9px] font-bold uppercase tracking-[0.24em] fill-current">
           <textPath href="#heroCircularTextPath">
-            SEEKING SDE ROLES • SEEKING SDE ROLES •{" "}
+            SEEKING AI/ML ROLES • SEEKING AI/ML ROLES •{" "}
           </textPath>
         </text>
       </svg>
@@ -255,9 +255,9 @@ export default function Hero({ preloaderComplete = true }) {
             <span className="text-[#F79F15]">Muskan Kumari</span>
           </h1>
 
-          {/* Career Objective Pitch */}
-          <p className="text-[#6F6B60] text-xs sm:text-sm md:text-base leading-relaxed max-w-md">
-            {personalInfo.objective}
+          {/* Repositioned Headline */}
+          <p className="text-[#1A110A] font-medium text-sm sm:text-base md:text-lg leading-snug max-w-md">
+            {personalInfo.headline}
           </p>
 
           {/* Two Pill Buttons */}
@@ -341,14 +341,14 @@ export default function Hero({ preloaderComplete = true }) {
           className="relative flex flex-col items-center lg:items-end text-center lg:text-right gap-6 max-w-sm z-20 lg:pb-12"
         >
           {/* Roles Block with Typewriter */}
-          <div className="flex flex-col items-center lg:items-end gap-1.5">
+          <div className="flex flex-col items-center lg:items-end gap-1.5 w-full">
             <span className="font-mono text-xs uppercase tracking-wider text-[#9F9B90]">
-              // Current Roles
+              // Focus Areas
             </span>
-            <div className="text-lg sm:text-xl md:text-2xl font-medium tracking-tight text-[#1A110A]">
-              <span>I build as a </span>
+            <div className="text-base sm:text-xl md:text-2xl font-medium tracking-tight text-[#1A110A] flex flex-wrap items-center justify-center lg:justify-end gap-x-1.5">
+              <span>I focus on</span>
               <Typewriter
-                words={["MERN Stack Developer", "DSA Enthusiast", "AI/ML Learner"]}
+                words={["AI/ML Engineering", "Python & Deep Learning", "MERN Background"]}
                 typingSpeed={85}
                 deletingSpeed={40}
                 pauseDuration={2000}

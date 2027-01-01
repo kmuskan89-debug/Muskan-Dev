@@ -36,68 +36,69 @@ import {
   FiActivity,
   FiCloud,
   FiLayers,
+  FiCode,
+  FiZap,
 } from "react-icons/fi";
 
 // Flattened skill items directly mapped from content.js with single-color icons
 const SKILL_ITEMS = [
-  // Languages (Orange, ink text)
-  { id: "lang-js", name: "JavaScript (ES6+)", category: "Languages", icon: SiJavascript },
-  { id: "lang-java", name: "Java", category: "Languages", icon: FaJava },
-  { id: "lang-py", name: "Python", category: "Languages", icon: SiPython },
-  { id: "lang-c", name: "C", category: "Languages", icon: SiC },
+  // Programming (Python first) - Orange, ink text
+  { id: "prog-py", name: "Python", category: "Programming", icon: SiPython },
+  { id: "prog-js", name: "JavaScript (ES6+)", category: "Programming", icon: SiJavascript },
+  { id: "prog-java", name: "Java", category: "Programming", icon: FaJava },
+  { id: "prog-c", name: "C", category: "Programming", icon: SiC },
 
-  // Frontend (Ink, cream text)
-  { id: "front-react", name: "React.js", category: "Frontend", icon: SiReact },
-  { id: "front-html", name: "HTML5", category: "Frontend", icon: SiHtml5 },
-  { id: "front-css", name: "CSS3", category: "Frontend", icon: FaCss3Alt },
-  { id: "front-tw", name: "Tailwind CSS", category: "Frontend", icon: SiTailwindcss },
+  // AI/ML - Ink, cream text
+  { id: "aiml-ml", name: "Machine Learning", category: "AI/ML", icon: FiCpu },
+  { id: "aiml-dl", name: "Deep Learning", category: "AI/ML", icon: FiLayers },
 
-  // Backend (White, ink text, ink border)
-  { id: "back-node", name: "Node.js", category: "Backend", icon: SiNodedotjs },
-  { id: "back-exp", name: "Express.js", category: "Backend", icon: SiExpress },
-  { id: "back-rest", name: "REST APIs", category: "Backend", icon: FiServer },
-  { id: "back-jwt", name: "JWT Authentication", category: "Backend", icon: SiJsonwebtokens },
+  // Generative AI (basics) - Orange, ink text
+  { id: "genai-basics", name: "Generative AI (basics)", category: "Generative AI (basics)", icon: FiZap },
 
-  // Database (Light fill #F8F5EE, ink text, ink border)
-  { id: "db-mongo", name: "MongoDB", category: "Database", icon: SiMongodb },
-  { id: "db-mongoose", name: "Mongoose", category: "Database", icon: FiDatabase },
-  { id: "db-mysql", name: "MySQL", category: "Database", icon: SiMysql },
+  // Web (MongoDB, Express.js, React, Node.js first) - White, ink text
+  { id: "web-mongo", name: "MongoDB", category: "Web", icon: SiMongodb },
+  { id: "web-exp", name: "Express.js", category: "Web", icon: SiExpress },
+  { id: "web-react", name: "React", category: "Web", icon: SiReact },
+  { id: "web-node", name: "Node.js", category: "Web", icon: SiNodedotjs },
+  { id: "web-html", name: "HTML5", category: "Web", icon: SiHtml5 },
+  { id: "web-css", name: "CSS3", category: "Web", icon: FaCss3Alt },
+  { id: "web-tw", name: "Tailwind CSS", category: "Web", icon: SiTailwindcss },
+  { id: "web-rest", name: "REST APIs", category: "Web", icon: FiServer },
+  { id: "web-jwt", name: "JWT Authentication", category: "Web", icon: SiJsonwebtokens },
+  { id: "web-mongoose", name: "Mongoose", category: "Web", icon: FiDatabase },
+  { id: "web-mysql", name: "MySQL", category: "Web", icon: SiMysql },
 
-  // Tools (White, ink text, ink border)
-  { id: "tool-git", name: "Git", category: "Tools", icon: SiGit },
-  { id: "tool-gh", name: "GitHub", category: "Tools", icon: SiGithub },
-  { id: "tool-postman", name: "Postman", category: "Tools", icon: SiPostman },
-  { id: "tool-vscode", name: "VS Code", category: "Tools", icon: VscVscode },
-  { id: "tool-vercel", name: "Vercel", category: "Tools", icon: SiVercel },
-  { id: "tool-atlas", name: "MongoDB Atlas", category: "Tools", icon: SiMongodb },
-
-  // Core CS (Ink, cream text)
-  { id: "cs-dsa", name: "Data Structures & Algorithms", category: "Core CS", icon: FiCpu },
-  { id: "cs-oops", name: "OOPs", category: "Core CS", icon: FiBox },
+  // Other (Tools & Core CS) - Light fill #F8F5EE, ink text
+  { id: "other-git", name: "Git", category: "Other", icon: SiGit },
+  { id: "other-gh", name: "GitHub", category: "Other", icon: SiGithub },
+  { id: "other-postman", name: "Postman", category: "Other", icon: SiPostman },
+  { id: "other-vscode", name: "VS Code", category: "Other", icon: VscVscode },
+  { id: "other-vercel", name: "Vercel", category: "Other", icon: SiVercel },
+  { id: "other-atlas", name: "MongoDB Atlas", category: "Other", icon: SiMongodb },
+  { id: "other-dsa", name: "Data Structures & Algorithms", category: "Other", icon: FiCode },
+  { id: "other-oops", name: "OOPs", category: "Other", icon: FiBox },
 ];
 
 const CATEGORIES = [
   "All",
-  "Languages",
-  "Frontend",
-  "Backend",
-  "Database",
-  "Tools",
-  "Core CS",
+  "Programming",
+  "AI/ML",
+  "Generative AI (basics)",
+  "Web",
+  "Other",
 ];
 
 // Reusable category color classes for cubes
 function getCategoryPillClasses(category) {
   switch (category) {
-    case "Languages":
+    case "Programming":
+    case "Generative AI (basics)":
       return "bg-[#F79F15] text-[#1A110A] border-2 border-[#1A110A] shadow-[0_4px_0_#1A110A]";
-    case "Frontend":
-    case "Core CS":
+    case "AI/ML":
       return "bg-[#1A110A] text-[#F5F3E7] border-2 border-[#F5F3E7]/25 shadow-[0_4px_0_#000000]";
-    case "Database":
+    case "Other":
       return "bg-[#F8F5EE] text-[#1A110A] border-2 border-[#1A110A] shadow-[0_4px_0_#1A110A]";
-    case "Backend":
-    case "Tools":
+    case "Web":
     default:
       return "bg-[#FFFFFF] text-[#1A110A] border-2 border-[#1A110A] shadow-[0_4px_0_#1A110A]";
   }
@@ -1046,7 +1047,7 @@ export default function Skills() {
                     }`}
                   >
                     <Icon className="text-2xl sm:text-[26px] mb-1 shrink-0" />
-                    <span className="font-body font-bold text-[10px] sm:text-[10.5px] leading-[1.15] text-center line-clamp-2 px-0.5 break-words select-none">
+                    <span className="font-body font-bold text-[9.5px] sm:text-[10px] leading-[1.12] text-center line-clamp-3 px-0.5 break-words select-none">
                       {item.name}
                     </span>
                   </div>
@@ -1054,7 +1055,7 @@ export default function Skills() {
               );
             })}
 
-            {/* AI/ML Special Circle: Vanishes on specific category filter, returns on "All" */}
+            {/* Generative AI Special Circle: Vanishes on specific category filter, returns on "All" */}
             <div
               ref={(el) => {
                 if (el) {
@@ -1079,10 +1080,10 @@ export default function Skills() {
                 <span className="absolute inset-0 rounded-full border-2 border-[#F79F15] animate-ping opacity-30 pointer-events-none" />
 
                 <span className="font-heading font-black text-xl tracking-tight leading-none">
-                  AI / ML
+                  Gen AI
                 </span>
-                <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-[#1A110A]/80 text-center leading-tight mt-1 max-w-[90px]">
-                  currently exploring
+                <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-[#1A110A]/80 text-center leading-tight mt-1 max-w-[92px]">
+                  basics • exploring
                 </span>
               </div>
             </div>
@@ -1116,19 +1117,19 @@ export default function Skills() {
                   aria-expanded={isExpanded}
                   className="w-full p-5 sm:p-6 flex items-center justify-between gap-4 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[#1A110A] focus-visible:outline-offset-2"
                 >
-                  <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
                     <span
-                      className={`font-mono text-xs font-semibold ${
+                      className={`font-mono text-xs font-semibold shrink-0 ${
                         isExpanded ? "text-[#F79F15]" : "text-[#9F9B90]"
                       }`}
                     >
                       {numStr}
                     </span>
-                    <span className="font-heading font-bold text-lg sm:text-xl">
+                    <span className="font-heading font-bold text-base sm:text-xl leading-tight break-words min-w-0">
                       {categoryName}
                     </span>
                     <span
-                      className={`text-xs font-mono px-2 py-0.5 rounded-full ${
+                      className={`text-xs font-mono px-2 py-0.5 rounded-full shrink-0 ${
                         isExpanded ? "bg-white/10 text-[#F5F3E7]" : "bg-[#F8F5EE] text-[#6F6B60]"
                       }`}
                     >
@@ -1137,7 +1138,7 @@ export default function Skills() {
                   </div>
 
                   <div
-                    className={`w-9 h-9 rounded-full flex items-center justify-center transition-transform duration-300 ${
+                    className={`w-9 h-9 rounded-full shrink-0 flex items-center justify-center transition-transform duration-300 ${
                       isExpanded
                         ? "bg-[#F79F15] text-[#1A110A] rotate-180"
                         : "bg-[#F8F5EE] text-[#1A110A]"
@@ -1180,18 +1181,15 @@ export default function Skills() {
             );
           })}
 
-          {/* AI/ML Exploring Card in List Mode */}
+          {/* Generative AI Exploring Card in List Mode */}
           <div className="rounded-[28px] bg-[#F79F15] text-[#1A110A] p-5 sm:p-6 border border-[#1A110A]/20 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex flex-col">
               <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#1A110A]/80">
-                // Continuous Learning
+                // Currently Exploring
               </span>
               <h3 className="font-heading font-black text-xl sm:text-2xl tracking-tight">
-                Currently exploring: AI / Machine Learning
-              </h3>
-              <p className="font-body text-xs sm:text-sm text-[#1A110A]/80 mt-1 max-w-xl">
                 {personalInfo.currentlyLearning}
-              </p>
+              </h3>
             </div>
             <div className="w-10 h-10 rounded-full bg-[#1A110A] text-[#F79F15] flex items-center justify-center shrink-0 shadow-sm">
               <FiActivity className="text-lg" />
