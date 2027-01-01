@@ -12,8 +12,8 @@ export default function Projects() {
   const { projects, loading, source } = useProjects();
   const lenis = useLenis();
 
-  // Group projects with AI/ML first; omit empty categories (no placeholder card)
-  const projectGroups = useMemo(() => {
+  // Keep all projects in one unified stack, with AI/ML projects automatically first
+  const sortedProjects = useMemo(() => {
     const aiMl = [];
     const webAndSoftware = [];
 
@@ -25,30 +25,19 @@ export default function Projects() {
       }
     });
 
-    const groups = [];
-    if (aiMl.length > 0) {
-      groups.push({ key: "ai-ml", label: "AI/ML Projects", items: aiMl });
-    }
-    if (webAndSoftware.length > 0) {
-      groups.push({
-        key: "web-software",
-        label: "Web & Software Projects",
-        items: webAndSoftware,
-      });
-    }
-    return groups;
+    return [...aiMl, ...webAndSoftware];
   }, [projects]);
 
   // Recalculate ScrollTrigger markers and smooth-scroll bounds when projects load or change
   useEffect(() => {
-    if (!loading && projects.length > 0) {
+    if (!loading && sortedProjects.length > 0) {
       const timer = setTimeout(() => {
         lenis?.resize();
         ScrollTrigger.refresh();
       }, 100);
       return () => clearTimeout(timer);
     }
-  }, [loading, projects.length, lenis]);
+  }, [loading, sortedProjects.length, lenis]);
 
   return (
     <section
@@ -59,7 +48,7 @@ export default function Projects() {
       <div className="absolute top-1/4 -right-36 w-96 h-96 bg-[#F79F15]/5 rounded-full blur-[140px] pointer-events-none" />
 
       {/* Section Header */}
-      <div className="flex flex-col gap-3 mb-14">
+      <div className="flex flex-col gap-3 mb-16">
         <div className="flex items-center justify-between">
           <div className="section-label">// 03. PROJECTS</div>
 
@@ -80,8 +69,8 @@ export default function Projects() {
         </p>
       </div>
 
-      {/* Categorized Sticky Stacking Projects List */}
-      <div className="relative flex flex-col w-full gap-12">
+      {/* Unified Sticky Stacking Projects List (AI/ML first, then Web & Software) */}
+      <div className="relative flex flex-col w-full">
         {loading ? (
           // Loading Skeletons
           <div className="flex flex-col gap-8">
@@ -105,33 +94,13 @@ export default function Projects() {
             ))}
           </div>
         ) : (
-          projectGroups.map((group) => (
-            <div key={group.key} className="flex flex-col w-full">
-              <div className="flex items-center justify-between gap-3 mb-6 pb-3 border-b border-[#1A110A]/12">
-                <h3 className="text-xl sm:text-2xl font-bold font-heading text-[#1A110A] flex items-center gap-2.5">
-                  <span
-                    className={`w-2.5 h-2.5 rounded-full shrink-0 ${
-                      group.key === "ai-ml" ? "bg-[#F79F15]" : "bg-[#1A110A]"
-                    }`}
-                  />
-                  <span>{group.label}</span>
-                </h3>
-                <span className="font-mono text-xs px-2.5 py-1 rounded-full bg-[#FFFFFF] border border-[#1A110A]/15 text-[#6F6B60] shrink-0">
-                  {group.items.length}
-                </span>
-              </div>
-
-              <div className="relative flex flex-col w-full">
-                {group.items.map((project, index) => (
-                  <ProjectCard
-                    key={project._id || project.slug || `${group.key}-${index}`}
-                    project={project}
-                    index={index}
-                    total={group.items.length}
-                  />
-                ))}
-              </div>
-            </div>
+          sortedProjects.map((project, index) => (
+            <ProjectCard
+              key={project._id || project.slug || index}
+              project={project}
+              index={index}
+              total={sortedProjects.length}
+            />
           ))
         )}
       </div>
